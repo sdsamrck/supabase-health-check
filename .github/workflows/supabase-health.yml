@@ -2,14 +2,16 @@
 name: Supabase Health Check
 
 on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
   schedule:
     - cron: '0 3 */5 * *'
-  workflow_dispatch:
 
 jobs:
   health-check:
     runs-on: ubuntu-latest
-
     steps:
       - name: Check Supabase
         run: |
